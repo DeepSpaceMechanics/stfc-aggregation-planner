@@ -681,7 +681,7 @@
       if (net === 0) {
         roundsEl.textContent = 'No Decay';
         advice.className = 'alert alert-ok';
-        advice.innerHTML = '<strong>Fully Stabilized:</strong> Your Hyperthermic Stabilizer completely negates this hostile's decay. Focus on loot crews!';
+        advice.innerHTML = "<strong>Fully Stabilized:</strong> Your Hyperthermic Stabilizer completely negates this hostile's decay. Focus on loot crews!";
       } else {
         const rounds = Math.floor(100 / net);
         roundsEl.textContent = rounds + (rounds === 1 ? ' round' : ' rounds');
