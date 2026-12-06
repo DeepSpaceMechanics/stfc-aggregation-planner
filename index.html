@@ -8,6 +8,7 @@
     :root {
       --bg-main: #0B0F17;
       --bg-card: #131A26;
+      --bg-card-hover: #182233;
       --bg-input: #0E1420;
       --border: #243044;
       --text-primary: #E6EDF3;
@@ -19,27 +20,25 @@
       --radius: 10px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       background-color: var(--bg-main);
       color: var(--text-primary);
       line-height: 1.6;
-      padding: 24px 16px 48px;
+      padding: 20px 16px 48px;
     }
 
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-    }
+    .container { max-width: 860px; margin: 0 auto; }
 
     .top-nav {
-      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .back-link {
@@ -47,10 +46,19 @@
       text-decoration: none;
       font-size: 0.9rem;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
     .back-link:hover {
-      text-decoration: underline;
+      background: var(--bg-card-hover);
+      border-color: var(--accent-cyan);
     }
 
     header {
@@ -70,25 +78,10 @@
       font-weight: 600;
     }
 
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text-primary);
-    }
+    h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 6px; color: var(--text-primary); }
+    .subtitle { font-size: 0.95rem; color: var(--text-secondary); }
 
-    .subtitle {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-    }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
 
     .tab-btn {
       flex: 1;
@@ -104,26 +97,12 @@
       transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    .tab-btn:hover {
-      color: var(--text-primary);
-      border-color: var(--accent-cyan);
-    }
+    .tab-btn:hover { color: var(--text-primary); border-color: var(--accent-cyan); }
+    .tab-btn.active { background-color: #182436; color: var(--accent-cyan); border-color: var(--accent-cyan); }
 
-    .tab-btn.active {
-      background-color: #182436;
-      color: var(--accent-cyan);
-      border-color: var(--accent-cyan);
-    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    /* Cards */
     .card {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
@@ -132,27 +111,10 @@
       margin-bottom: 18px;
     }
 
-    .card h2 {
-      font-size: 1.15rem;
-      color: var(--accent-cyan);
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
+    .card h2 { font-size: 1.15rem; color: var(--accent-cyan); margin-bottom: 12px; font-weight: 600; }
+    .card h3 { font-size: 1rem; color: var(--accent-amber); margin: 16px 0 8px; font-weight: 600; }
+    .helper-text { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px; }
 
-    .card h3 {
-      font-size: 1rem;
-      color: var(--accent-amber);
-      margin: 16px 0 8px;
-      font-weight: 600;
-    }
-
-    .helper-text {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
-    }
-
-    /* Forms */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -160,20 +122,10 @@
       margin-bottom: 14px;
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 0.88rem; font-weight: 600; color: var(--text-primary); }
 
-    label {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    input[type="number"],
-    select {
+    input[type="number"], select {
       width: 100%;
       padding: 10px 12px;
       background-color: var(--bg-input);
@@ -183,13 +135,11 @@
       font-size: 1rem;
     }
 
-    input[type="number"]:focus,
-    select:focus {
+    input[type="number"]:focus, select:focus {
       outline: 2px solid var(--accent-cyan);
       border-color: transparent;
     }
 
-    /* Alerts */
     .alert {
       padding: 12px 14px;
       border-radius: 8px;
@@ -198,31 +148,11 @@
       border: 1px solid transparent;
     }
 
-    .alert-ok {
-      background-color: rgba(92, 184, 138, 0.12);
-      border-color: rgba(92, 184, 138, 0.4);
-      color: #A6E3C3;
-    }
+    .alert-ok { background-color: rgba(92, 184, 138, 0.12); border-color: rgba(92, 184, 138, 0.4); color: #A6E3C3; }
+    .alert-danger { background-color: rgba(217, 107, 107, 0.14); border-color: rgba(217, 107, 107, 0.45); color: #F2B5B5; }
+    .alert-info { background-color: rgba(86, 180, 211, 0.12); border-color: rgba(86, 180, 211, 0.35); color: #BCE6F5; }
+    .alert-warn { background-color: rgba(229, 169, 82, 0.12); border-color: rgba(229, 169, 82, 0.4); color: #F3D19B; }
 
-    .alert-danger {
-      background-color: rgba(217, 107, 107, 0.14);
-      border-color: rgba(217, 107, 107, 0.45);
-      color: #F2B5B5;
-    }
-
-    .alert-info {
-      background-color: rgba(86, 180, 211, 0.12);
-      border-color: rgba(86, 180, 211, 0.35);
-      color: #BCE6F5;
-    }
-
-    .alert-warn {
-      background-color: rgba(229, 169, 82, 0.12);
-      border-color: rgba(229, 169, 82, 0.4);
-      color: #F3D19B;
-    }
-
-    /* Results */
     .results-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -245,12 +175,7 @@
       margin-bottom: 4px;
     }
 
-    .stat-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--accent-cyan);
-    }
-
+    .stat-value { font-size: 1.5rem; font-weight: 700; color: var(--accent-cyan); }
     .stat-value.amber { color: var(--accent-amber); }
     .stat-value.green { color: var(--accent-green); }
     .stat-value.red { color: var(--accent-red); }
@@ -265,37 +190,12 @@
       margin-top: 12px;
     }
 
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background-color: var(--accent-red);
-      transition: width 0.25s ease;
-    }
+    .progress-bar { height: 100%; width: 0%; background-color: var(--accent-red); transition: width 0.25s ease; }
 
-    /* Table */
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 10px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      color: var(--accent-amber);
-      font-weight: 600;
-      background-color: var(--bg-input);
-      white-space: nowrap;
-    }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--accent-amber); font-weight: 600; background-color: var(--bg-input); white-space: nowrap; }
 
     .pill {
       display: inline-block;
@@ -312,14 +212,8 @@
     .pill-rare { color: #7DD3FC; background: rgba(86,180,211,0.15); border-color: rgba(86,180,211,0.35); }
     .pill-epic { color: #FCD34D; background: rgba(229,169,82,0.16); border-color: rgba(229,169,82,0.4); }
 
-    ul.clean-list {
-      padding-left: 20px;
-      color: var(--text-primary);
-    }
-
-    ul.clean-list li {
-      margin-bottom: 8px;
-    }
+    ul.clean-list { padding-left: 20px; color: var(--text-primary); }
+    ul.clean-list li { margin-bottom: 8px; }
 
     footer {
       margin-top: 28px;
@@ -330,38 +224,39 @@
       color: var(--text-secondary);
     }
 
+    .footer-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
     .kofi-btn {
       display: inline-block;
-      margin-bottom: 14px;
-      padding: 10px 20px;
-      background-color: #182436;
+      padding: 9px 16px;
+      background-color: rgba(229, 169, 82, 0.14);
       color: var(--accent-amber);
       border: 1px solid var(--accent-amber);
       border-radius: 8px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
 
-    .kofi-btn:hover {
-      background-color: rgba(229, 169, 82, 0.14);
-    }
-
-    .disclaimer {
-      max-width: 700px;
-      margin: 0 auto;
-      line-height: 1.5;
-    }
+    .kofi-btn:hover { background-color: rgba(229, 169, 82, 0.24); }
+    .disclaimer { max-width: 700px; margin: 0 auto; line-height: 1.5; }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="top-nav">
+    <nav class="top-nav">
       <a class="back-link" href="https://deepspacemechanics.github.io/">&larr; Back to Deep Space Mechanics Hub</a>
-    </div>
+      <a class="back-link" href="https://deepspacemechanics.github.io/stfc-ship-atlas/#ship=nx-01-a-dauntless">Inspect Dauntless in Ship Atlas &rarr;</a>
+    </nav>
 
     <header>
-      <div class="brand-tag">Deep Space Mechanics</div>
+      <div class="brand-tag">Deep Space Mechanics &bull; Tool #2</div>
       <h1>STFC Aggregation &amp; Dauntless Planner</h1>
       <p class="subtitle">Warp-range system lookup, Hyperthermic Decay math, and U.S.S. Dauntless farming planner (Ops 45+)</p>
     </header>
@@ -476,9 +371,9 @@
       </div>
 
       <div class="card">
-        <h2>U.S.S. Dauntless — Seek &amp; Destroy Planner</h2>
+        <h2>U.S.S. Dauntless &mdash; Seek &amp; Destroy Planner</h2>
         <p class="helper-text">
-          The <strong>U.S.S. Dauntless</strong> (Ops 45+ Epic Interceptor) auto-hunts non-Armada hostiles using <strong>Seek and Destroy</strong> (100 System Scans = 1 activation) and boosts Reclaimed Loot via <strong>Aggregation Plunder (+200%)</strong> and <strong>Aft Expansion</strong>.
+          The <a href="https://deepspacemechanics.github.io/stfc-ship-atlas/#ship=nx-01-a-dauntless" style="color: var(--accent-cyan); font-weight: 600;">NX-01-A Dauntless</a> (Ops 45+ Epic Interceptor) auto-hunts non-Armada hostiles using <strong>Seek and Destroy</strong> (100 System Scans = 1 activation) and boosts Reclaimed Loot via <strong>Aggregation Plunder (+200%)</strong>.
         </p>
 
         <div class="form-grid">
@@ -487,11 +382,11 @@
             <input type="number" id="scans-input" min="0" step="100" value="600" oninput="calculateDauntless()" />
           </div>
           <div class="field">
-            <label for="daily-acts">Daily Activations Unlocked (1 – 4)</label>
+            <label for="daily-acts">Daily Activations Unlocked (1 &ndash; 4)</label>
             <input type="number" id="daily-acts" min="1" max="4" step="1" value="1" oninput="calculateDauntless()" />
           </div>
           <div class="field">
-            <label for="act-mins">Duration per Activation (10 – 30 min)</label>
+            <label for="act-mins">Duration per Activation (10 &ndash; 30 min)</label>
             <input type="number" id="act-mins" min="10" max="30" step="5" value="10" oninput="calculateDauntless()" />
           </div>
         </div>
@@ -546,7 +441,7 @@
               </tr>
               <tr>
                 <td><strong>Level 51</strong></td>
-                <td>Prototype Tech (<strong>Orion Syndicate Bomb</strong> — warp, XP, rep &amp; loot buffs) and Rare materials.</td>
+                <td>Prototype Tech (<strong>Orion Syndicate Bomb</strong> &mdash; warp, XP, rep &amp; loot buffs) and Rare materials.</td>
               </tr>
               <tr>
                 <td><strong>Level 61</strong></td>
@@ -563,8 +458,8 @@
         <h3>Recommended Aggregation &amp; Dauntless Crews</h3>
         <ul class="clean-list">
           <li><strong>Maximum Reclaimed Loot Crew:</strong> <em>Enterprise-E Picard (C) + Rachel Garrett + 5 of 11</em> (or <em>Enterprise-E Data</em>). Ideal when your Recon Locus stabilizer keeps fights short and safe.</li>
-          <li><strong>Maximum Chest Loot Crew:</strong> <em>Annorax (C) + Seska + Suder</em> — recommended for maximizing hostile chest drops during Seek &amp; Destroy runs.</li>
-          <li><strong>Punching Up / Early Ops 45–50:</strong> Match your hull to the Combat Triangle and use <em>SNW</em> mitigation crews (e.g., Pike/Moreau/Chen or SNW Uhura/Ortegas/Spock depending on target class) to survive Kinetic spike rounds.</li>
+          <li><strong>Maximum Chest Loot Crew:</strong> <em>Annorax (C) + Seska + Suder</em> &mdash; recommended for maximizing hostile chest drops during Seek &amp; Destroy runs.</li>
+          <li><strong>Low-Repair Budget Alternative:</strong> <a href="https://deepspacemechanics.github.io/stfc-ship-atlas/#ship=uss-relativity" style="color: var(--accent-cyan);">U.S.S. Relativity</a> works well in Aggregation space when Tritanium repairs get steep.</li>
         </ul>
 
         <h3>Key U.S.S. Dauntless Research Priorities</h3>
@@ -576,163 +471,172 @@
     </section>
 
     <footer>
-      <a class="kofi-btn" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener noreferrer">
-        Fuel the Warp Core on Ko-fi
-      </a>
+      <div class="footer-actions">
+        <a class="kofi-btn" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener noreferrer">$5 G4&ndash;G7 Companion Pack (v2.0)</a>
+        <a class="kofi-btn" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener noreferrer">Fuel the Warp Core on Ko-fi</a>
+        <a class="back-link" href="https://deepspacemechanics.github.io/">All 5 Free STFC Tools</a>
+        <a class="back-link" href="https://deepspacemechanics.github.io/stfc-ship-atlas/#ship=nx-01-a-dauntless">Dauntless Ship Profile</a>
+        <a class="back-link" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener noreferrer">YouTube Briefings</a>
+      </div>
       <p class="disclaimer">
-        Deep Space Mechanics is an independent, unofficial fan project and is not affiliated with, endorsed, sponsored, or specifically approved by Scopely, Inc., CBS Studios Inc., or Paramount Pictures Corporation. Star Trek™ Fleet Command is © 2026 Scopely. TM &amp; © CBS Studios Inc. © 2026 Paramount Pictures Corp. STAR TREK and related marks and logos are trademarks of CBS Studios Inc. All Rights Reserved.
+        Deep Space Mechanics is an independent, unofficial fan project and is not affiliated with, endorsed, sponsored, or specifically approved by Scopely, Inc., CBS Studios Inc., or Paramount Pictures Corporation. Star Trek&trade; Fleet Command is &copy; 2026 Scopely. TM &amp; &copy; CBS Studios Inc. &copy; 2026 Paramount Pictures Corp. STAR TREK and related marks and logos are trademarks of CBS Studios Inc. All Rights Reserved.
       </p>
     </footer>
   </div>
 
   <script>
-    const SYSTEMS = [
+    var SYSTEMS = [
       { level: "45", warp: 100, names: "112-A, 112-B, Finnikus, IK-25", tier: "Aggregation Pawn", loot: ["Common"] },
       { level: "47", warp: 150, names: "Na'No", tier: "Pawn & Extractor", loot: ["Common"] },
       { level: "49", warp: 160, names: "Dunt", tier: "Pawn & Extractor", loot: ["Common"] },
       { level: "51", warp: 205, names: "Hoo'Ka, Treva", tier: "Aggregation Capo & Extractor", loot: ["Common", "Uncommon"] },
       { level: "53", warp: 255, names: "Eleeana", tier: "Aggregation Capo & Extractor", loot: ["Common", "Uncommon"] },
-      { level: "55–57", warp: 350, names: "Salasi (mid-Capo band)", tier: "Aggregation Capo & Extractor", loot: ["Common", "Uncommon"] },
+      { level: "55-57", warp: 350, names: "Salasi (mid-Capo band)", tier: "Aggregation Capo & Extractor", loot: ["Common", "Uncommon"] },
       { level: "59", warp: 500, names: "Ena-36", tier: "Aggregation Capo & Extractor", loot: ["Common", "Uncommon"] },
-      { level: "61–64", warp: 900, names: "Early Exploiter Band", tier: "Aggregation Exploiter & Extractor", loot: ["Common", "Uncommon", "Rare"] },
+      { level: "61-64", warp: 900, names: "Early Exploiter Band", tier: "Aggregation Exploiter & Extractor", loot: ["Common", "Uncommon", "Rare"] },
       { level: "65", warp: 1250, names: "Too'Ko", tier: "Aggregation Exploiter & Extractor", loot: ["Common", "Uncommon", "Rare"] },
       { level: "67", warp: 1400, names: "Olesa, SAT-04", tier: "Aggregation Underboss & Extractor", loot: ["Common", "Uncommon", "Rare", "Epic"] },
-      { level: "68–69", warp: 1500, names: "Turrant, Iono'Ka", tier: "Aggregation Underboss & Extractor", loot: ["Common", "Uncommon", "Rare", "Epic"] },
+      { level: "68-69", warp: 1500, names: "Turrant, Iono'Ka", tier: "Aggregation Underboss & Extractor", loot: ["Common", "Uncommon", "Rare", "Epic"] },
       { level: "70", warp: 1700, names: "LE-20", tier: "Aggregation Underboss & Extractor", loot: ["Common", "Uncommon", "Rare", "Epic"] }
     ];
 
     function switchTab(tabId, btn) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
+      document.querySelectorAll(".tab-panel").forEach(function(p) { p.classList.remove("active"); });
+      document.querySelectorAll(".tab-btn").forEach(function(b) {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
       });
-      document.getElementById('tab-' + tabId).classList.add('active');
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
+      document.getElementById("tab-" + tabId).classList.add("active");
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
     }
 
     function renderSystems() {
-      const maxWarp = Math.max(0, Number(document.getElementById('warp-input').value) || 0);
-      const grade = document.getElementById('loot-filter').value;
-      const tbody = document.getElementById('systems-body');
-      const summary = document.getElementById('systems-summary');
+      var maxWarp = Math.max(0, Number(document.getElementById("warp-input").value) || 0);
+      var grade = document.getElementById("loot-filter").value;
+      var tbody = document.getElementById("systems-body");
+      var summary = document.getElementById("systems-summary");
 
-      const filtered = SYSTEMS.filter(s => {
-        const warpOk = s.warp <= maxWarp;
-        const lootOk = grade === 'all' || s.loot.includes(grade);
+      var filtered = SYSTEMS.filter(function(s) {
+        var warpOk = s.warp <= maxWarp;
+        var lootOk = grade === "all" || s.loot.indexOf(grade) !== -1;
         return warpOk && lootOk;
       });
 
       if (filtered.length === 0) {
         tbody.innerHTML = '<tr><td colspan="5" style="color: var(--text-secondary); text-align:center;">No Aggregation systems match that warp range and loot filter. Entry systems start at Warp 100.</td></tr>';
-        summary.className = 'alert alert-warn';
-        summary.innerHTML = '<strong>Out of Range:</strong> Increase your warp range (minimum <strong>Warp 100</strong> for Lv 45 Pawns) or broaden your loot filter.';
+        summary.className = "alert alert-warn";
+        summary.innerHTML = "<strong>Out of Range:</strong> Increase your warp range (minimum <strong>Warp 100</strong> for Lv 45 Pawns) or broaden your loot filter.";
         return;
       }
 
-      const top = filtered[filtered.length - 1];
-      summary.className = 'alert alert-info';
-      summary.innerHTML = `<strong>${filtered.length} system tier(s) reachable</strong> at Warp ${maxWarp.toLocaleString()}. Highest match: <strong>Lv ${top.level} — ${top.names}</strong> (Warp ${top.warp.toLocaleString()}).`;
+      var top = filtered[filtered.length - 1];
+      summary.className = "alert alert-info";
+      summary.innerHTML = "<strong>" + filtered.length + " system tier(s) reachable</strong> at Warp " + maxWarp.toLocaleString() + ". Highest match: <strong>Lv " + top.level + " &mdash; " + top.names + "</strong> (Warp " + top.warp.toLocaleString() + ").";
 
-      tbody.innerHTML = filtered.map(s => {
-        const pills = s.loot.map(g => `<span class="pill pill-${g.toLowerCase()}">${g}</span>`).join('');
-        return `
-          <tr>
-            <td><strong>Lv ${s.level}</strong></td>
-            <td>${s.warp.toLocaleString()}</td>
-            <td><strong>${s.names}</strong></td>
-            <td>${s.tier}</td>
-            <td>${pills}</td>
-          </tr>
-        `;
-      }).join('');
+      tbody.innerHTML = filtered.map(function(s) {
+        var pills = s.loot.map(function(g) {
+          return '<span class="pill pill-' + g.toLowerCase() + '">' + g + '</span>';
+        }).join("");
+        return "<tr><td><strong>Lv " + s.level + "</strong></td><td>" + s.warp.toLocaleString() + "</td><td><strong>" + s.names + "</strong></td><td>" + s.tier + "</td><td>" + pills + "</td></tr>";
+      }).join("");
     }
 
     function updateCounter() {
-      const target = document.getElementById('target-hull').value;
-      const box = document.getElementById('counter-result');
-      if (target === 'battleship') {
-        box.className = 'alert alert-ok';
-        box.innerHTML = '<strong>Bring an Interceptor (Ideal for U.S.S. Dauntless):</strong> Interceptors counter Battleships, making Battleship spawns the best targets for Dauntless auto-farming.';
-      } else if (target === 'explorer') {
-        box.className = 'alert alert-ok';
-        box.innerHTML = '<strong>Bring a Battleship:</strong> Battleships counter Explorers and help finish fights before Hyperthermic Decay stacks up.';
-      } else if (target === 'interceptor') {
-        box.className = 'alert alert-ok';
-        box.innerHTML = '<strong>Bring an Explorer:</strong> Explorers counter Interceptors and soften their high-burst Kinetic rounds.';
+      var target = document.getElementById("target-hull").value;
+      var box = document.getElementById("counter-result");
+      if (target === "battleship") {
+        box.className = "alert alert-ok";
+        box.innerHTML = "<strong>Bring an Interceptor (Ideal for U.S.S. Dauntless):</strong> Interceptors counter Battleships, making Battleship spawns the best targets for Dauntless auto-farming.";
+      } else if (target === "explorer") {
+        box.className = "alert alert-ok";
+        box.innerHTML = "<strong>Bring a Battleship:</strong> Battleships counter Explorers and help finish fights before Hyperthermic Decay stacks up.";
+      } else if (target === "interceptor") {
+        box.className = "alert alert-ok";
+        box.innerHTML = "<strong>Bring an Explorer:</strong> Explorers counter Interceptors and soften their high-burst Kinetic rounds.";
       } else {
-        box.className = 'alert alert-info';
-        box.innerHTML = '<strong>Bring Any Warship (Softest Target):</strong> Aggregation Extractors spawn as Survey hulls, making them the easiest Aggregation targets at any level band.';
+        box.className = "alert alert-info";
+        box.innerHTML = "<strong>Bring Any Warship (Softest Target):</strong> Aggregation Extractors spawn as Survey hulls, making them the easiest Aggregation targets at any level band.";
       }
     }
 
     function calculateDecay() {
-      const enemy = Math.min(100, Math.max(0, Number(document.getElementById('enemy-decay').value) || 0));
-      const stab = Math.min(100, Math.max(0, Number(document.getElementById('player-stab').value) || 0));
-      const net = Math.max(0, enemy - stab);
+      var enemy = Math.min(100, Math.max(0, Number(document.getElementById("enemy-decay").value) || 0));
+      var stab = Math.min(100, Math.max(0, Number(document.getElementById("player-stab").value) || 0));
+      var net = Math.max(0, enemy - stab);
 
-      document.getElementById('res-net-decay').textContent = net.toFixed(0) + '%';
-      document.getElementById('bar-decay').style.width = Math.min(100, net) + '%';
+      document.getElementById("res-net-decay").textContent = net.toFixed(0) + "%";
+      document.getElementById("bar-decay").style.width = Math.min(100, net) + "%";
 
-      const roundsEl = document.getElementById('res-max-rounds');
-      const advice = document.getElementById('decay-advice');
+      var roundsEl = document.getElementById("res-max-rounds");
+      var advice = document.getElementById("decay-advice");
 
       if (net === 0) {
-        roundsEl.textContent = 'No Decay';
-        advice.className = 'alert alert-ok';
+        roundsEl.textContent = "No Decay";
+        advice.className = "alert alert-ok";
         advice.innerHTML = "<strong>Fully Stabilized:</strong> Your Hyperthermic Stabilizer completely negates this hostile's decay. Focus on loot crews!";
       } else {
-        const rounds = Math.floor(100 / net);
-        roundsEl.textContent = rounds + (rounds === 1 ? ' round' : ' rounds');
+        var rounds = Math.floor(100 / net);
+        roundsEl.textContent = rounds + (rounds === 1 ? " round" : " rounds");
         if (net >= 15) {
-          advice.className = 'alert alert-danger';
-          advice.innerHTML = `<strong>High Hull Drain (${net}% / round):</strong> Upgrade your Recon Locus or drop down a system tier—long fights will melt your hull quickly.`;
+          advice.className = "alert alert-danger";
+          advice.innerHTML = "<strong>High Hull Drain (" + net + "% / round):</strong> Upgrade your Recon Locus or drop down a system tier&mdash;long fights will melt your hull quickly.";
         } else {
-          advice.className = 'alert alert-warn';
-          advice.innerHTML = `<strong>Manageable Decay (${net}% / round):</strong> Use a counter-triangle ship and burst damage to finish the fight in under ${Math.max(2, Math.floor(rounds / 2))} rounds.`;
+          advice.className = "alert alert-warn";
+          advice.innerHTML = "<strong>Manageable Decay (" + net + "% / round):</strong> Use a counter-triangle ship and burst damage to finish the fight in under " + Math.max(2, Math.floor(rounds / 2)) + " rounds.";
         }
       }
     }
 
     function calculateDauntless() {
-      const scans = Math.max(0, Number(document.getElementById('scans-input').value) || 0);
-      const dailyActs = Math.min(4, Math.max(1, Number(document.getElementById('daily-acts').value) || 1));
-      const mins = Math.min(30, Math.max(10, Number(document.getElementById('act-mins').value) || 10));
+      var scans = Math.max(0, Number(document.getElementById("scans-input").value) || 0);
+      var dailyActs = Math.min(4, Math.max(1, Number(document.getElementById("daily-acts").value) || 1));
+      var mins = Math.min(30, Math.max(10, Number(document.getElementById("act-mins").value) || 10));
 
-      const banked = Math.floor(scans / 100);
-      const dailyMins = dailyActs * mins;
-      const days = banked / dailyActs;
+      var banked = Math.floor(scans / 100);
+      var dailyMins = dailyActs * mins;
+      var days = banked / dailyActs;
 
-      document.getElementById('res-banked-acts').textContent = banked.toLocaleString();
-      document.getElementById('res-daily-time').textContent = dailyMins + ' min / day';
-      document.getElementById('res-days-supply').textContent = days.toFixed(1) + ' days';
+      document.getElementById("res-banked-acts").textContent = banked.toLocaleString();
+      document.getElementById("res-daily-time").textContent = dailyMins + " min / day";
+      document.getElementById("res-days-supply").textContent = days.toFixed(1) + " days";
     }
 
     function checkSDZone() {
-      const zone = document.getElementById('sd-zone').value;
-      const box = document.getElementById('sd-zone-status');
-      if (zone === 'ok') {
-        box.className = 'alert alert-ok';
-        box.innerHTML = '<strong>Cleared for Seek &amp; Destroy:</strong> Dauntless will automatically target, intercept, and chain nearby non-Armada hostiles with Active Sweep &amp; Active Apex Barrier bonuses.';
-      } else if (zone === 'revenge') {
-        box.className = 'alert alert-warn';
-        box.innerHTML = '<strong>Manual Targeting Needed:</strong> Seek &amp; Destroy prioritizes the nearest standard hostile and will <strong>not</strong> auto-target revenge hostiles or chasers.';
-      } else if (zone === 'blocked') {
-        box.className = 'alert alert-danger';
-        box.innerHTML = '<strong>Not Available:</strong> Seek &amp; Destroy cannot be activated inside Wave Defense or Arena systems.';
+      var zone = document.getElementById("sd-zone").value;
+      var box = document.getElementById("sd-zone-status");
+      if (zone === "ok") {
+        box.className = "alert alert-ok";
+        box.innerHTML = "<strong>Cleared for Seek &amp; Destroy:</strong> Dauntless will automatically target, intercept, and chain nearby non-Armada hostiles with Active Sweep &amp; Active Apex Barrier bonuses.";
+      } else if (zone === "revenge") {
+        box.className = "alert alert-warn";
+        box.innerHTML = "<strong>Manual Targeting Needed:</strong> Seek &amp; Destroy prioritizes the nearest standard hostile and will <strong>not</strong> auto-target revenge hostiles or chasers.";
+      } else if (zone === "blocked") {
+        box.className = "alert alert-danger";
+        box.innerHTML = "<strong>Not Available:</strong> Seek &amp; Destroy cannot be activated inside Wave Defense or Arena systems.";
       } else {
-        box.className = 'alert alert-warn';
-        box.innerHTML = '<strong>Use Caution:</strong> Avoid leaving Seek &amp; Destroy unattended in Mirror Universe space where your cargo is at risk.';
+        box.className = "alert alert-warn";
+        box.innerHTML = "<strong>Use Caution:</strong> Avoid leaving Seek &amp; Destroy unattended in Mirror Universe space where your cargo is at risk.";
       }
     }
 
-    // Initialize
     renderSystems();
     updateCounter();
     calculateDecay();
     calculateDauntless();
     checkSDZone();
+  </script>
+  <script>
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href*="ko-fi.com/deepspacemechanics"]');
+      if (link && window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({
+          path: 'outbound-kofi' + (link.href.indexOf('/shop') !== -1 ? '-shop' : '-tip'),
+          title: 'Ko-fi Click: ' + (link.textContent || '').trim(),
+          event: true
+        });
+      }
+    });
   </script>
   <script data-goatcounter="https://deepspacemechanics.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
